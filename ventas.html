@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas - Tienda Don Manolo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        nav a:hover, nav a.active {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            color: #333;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        #carrito {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        #total-venta {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        .producto-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Sistema de Ventas</h1>
+            <nav>
+                <a href="index.html">📊 Inicio</a>
+                <a href="productos.html">📦 Productos</a>
+                <a href="ventas.html" class="active">💰 Ventas</a>
+                <a href="proveedores.html">🚚 Proveedores</a>
+            </nav>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Ventas realizadas hoy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$3,450.00</div>
+                <div class="stat-label">Ingresos del día</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$287.50</div>
+                <div class="stat-label">Ticket promedio</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🛒 Nueva Venta</h2>
+            <form style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>Vendedor *</label>
+                    <select disabled>
+                        <option>Seleccione un empleado...</option>
+                        <option>María González</option>
+                        <option>Juan Pérez</option>
+                        <option>Carlos López</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Agregar Productos</label>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr auto; gap: 10px;">
+                        <select disabled>
+                            <option>Seleccione un producto...</option>
+                            <option>Leche Alpura 1L - $25.50</option>
+                            <option>Pan Bimbo Blanco - $42.00</option>
+                            <option>Coca Cola 2L - $32.00</option>
+                        </select>
+                        <input type="number" min="1" value="1" disabled>
+                        <button type="button" disabled>➕ Agregar</button>
+                    </div>
+                </div>
+
+                <div id="carrito">
+                    <h3>Carrito de Compra</h3>
+                    <div id="lista-productos">
+                        <div class="producto-item">
+                            <div>
+                                <strong>Leche Alpura 1L</strong><br>
+                                <small>2 × $25.50</small>
+                            </div>
+                            <div style="text-align: right;">
+                                <strong>$51.00</strong>
+                            </div>
+                        </div>
+                        <div class="producto-item">
+                            <div>
+                                <strong>Pan Bimbo Blanco</strong><br>
+                                <small>1 × $42.00</small>
+                            </div>
+                            <div style="text-align: right;">
+                                <strong>$42.00</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="total-venta">Total: $93.00</div>
+                </div>
+
+                <button type="button" style="margin-top: 20px;" disabled>
+                    💳 Realizar Venta
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>📋 Ventas de Hoy</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Folio</th>
+                        <th>Hora</th>
+                        <th>Vendedor</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>#0048</strong></td>
+                        <td>14:35</td>
+                        <td>María González</td>
+                        <td>5 productos</td>
+                        <td><strong>$285.50</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#0047</strong></td>
+                        <td>13:20</td>
+                        <td>Juan Pérez</td>
+                        <td>3 productos</td>
+                        <td><strong>$156.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#0046</strong></td>
+                        <td>12:45</td>
+                        <td>María González</td>
+                        <td>7 productos</td>
+                        <td><strong>$425.75</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#0045</strong></td>
+                        <td>11:30</td>
+                        <td>Carlos López</td>
+                        <td>2 productos</td>
+                        <td><strong>$98.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#0044</strong></td>
+                        <td>10:15</td>
+                        <td>Juan Pérez</td>
+                        <td>6 productos</td>
+                        <td><strong>$312.25</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#0043</strong></td>
+                        <td>09:50</td>
+                        <td>María González</td>
+                        <td>4 productos</td>
+                        <td><strong>$189.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#0042</strong></td>
+                        <td>09:20</td>
+                        <td>Carlos López</td>
+                        <td>3 productos</td>
+                        <td><strong>$145.50</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

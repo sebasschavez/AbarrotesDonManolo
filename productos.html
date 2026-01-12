@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Tienda Don Manolo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        nav a:hover, nav a.active {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .filtros {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .filtros input {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .filtros select {
+            min-width: 150px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            color: #333;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-perecedero {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-abarrote {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .badge-bajo {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-ok {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        textarea {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Gestión de Productos</h1>
+            <nav>
+                <a href="index.html">📊 Inicio</a>
+                <a href="productos.html" class="active">📦 Productos</a>
+                <a href="ventas.html">💰 Ventas</a>
+                <a href="proveedores.html">🚚 Proveedores</a>
+            </nav>
+        </header>
+
+        <div class="card">
+            <h2>➕ Agregar Nuevo Producto</h2>
+            <form style="margin-top: 20px;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre del Producto *</label>
+                        <input type="text" placeholder="Ej: Coca Cola 2L" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Producto *</label>
+                        <select disabled>
+                            <option>Seleccione...</option>
+                            <option>Perecedero</option>
+                            <option>Abarrote</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Precio de Venta *</label>
+                        <input type="number" placeholder="0.00" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cantidad en Stock *</label>
+                        <input type="number" placeholder="0" disabled>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Descripción</label>
+                    <textarea rows="3" placeholder="Descripción del producto" disabled></textarea>
+                </div>
+
+                <button type="button" style="margin-top: 20px;" disabled>
+                    ➕ Agregar Producto
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>📋 Lista de Productos</h2>
+            <div class="filtros">
+                <input type="text" placeholder="Buscar producto..." disabled>
+                <select disabled>
+                    <option>Todos los tipos</option>
+                    <option>Perecedero</option>
+                    <option>Abarrote</option>
+                </select>
+                <button disabled>🔍 Buscar</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>#1</strong></td>
+                        <td>
+                            <strong>Leche Alpura 1L</strong><br>
+                            <small style="color: #666;">Leche entera pasteurizada</small>
+                        </td>
+                        <td><span class="badge badge-perecedero">Perecedero</span></td>
+                        <td><strong>$25.50</strong></td>
+                        <td><strong>3</strong></td>
+                        <td><span class="badge badge-bajo">Stock Bajo</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#2</strong></td>
+                        <td>
+                            <strong>Pan Bimbo Blanco</strong><br>
+                            <small style="color: #666;">Pan de caja blanco 680g</small>
+                        </td>
+                        <td><span class="badge badge-perecedero">Perecedero</span></td>
+                        <td><strong>$42.00</strong></td>
+                        <td><strong>5</strong></td>
+                        <td><span class="badge badge-bajo">Stock Bajo</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#3</strong></td>
+                        <td>
+                            <strong>Coca Cola 2L</strong><br>
+                            <small style="color: #666;">Refresco de cola 2 litros</small>
+                        </td>
+                        <td><span class="badge badge-abarrote">Abarrote</span></td>
+                        <td><strong>$32.00</strong></td>
+                        <td><strong>4</strong></td>
+                        <td><span class="badge badge-bajo">Stock Bajo</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#4</strong></td>
+                        <td>
+                            <strong>Arroz Verde Valle 1kg</strong><br>
+                            <small style="color: #666;">Arroz blanco grano largo</small>
+                        </td>
+                        <td><span class="badge badge-abarrote">Abarrote</span></td>
+                        <td><strong>$28.50</strong></td>
+                        <td><strong>8</strong></td>
+                        <td><span class="badge badge-bajo">Stock Bajo</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#5</strong></td>
+                        <td>
+                            <strong>Frijol Negro La Costeña 560g</strong><br>
+                            <small style="color: #666;">Frijoles negros enlatados</small>
+                        </td>
+                        <td><span class="badge badge-abarrote">Abarrote</span></td>
+                        <td><strong>$18.00</strong></td>
+                        <td><strong>25</strong></td>
+                        <td><span class="badge badge-ok">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#6</strong></td>
+                        <td>
+                            <strong>Aceite Capullo 1L</strong><br>
+                            <small style="color: #666;">Aceite vegetal puro</small>
+                        </td>
+                        <td><span class="badge badge-abarrote">Abarrote</span></td>
+                        <td><strong>$45.00</strong></td>
+                        <td><strong>15</strong></td>
+                        <td><span class="badge badge-ok">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#7</strong></td>
+                        <td>
+                            <strong>Huevos San Juan 12pz</strong><br>
+                            <small style="color: #666;">Huevo blanco tamaño grande</small>
+                        </td>
+                        <td><span class="badge badge-perecedero">Perecedero</span></td>
+                        <td><strong>$52.00</strong></td>
+                        <td><strong>7</strong></td>
+                        <td><span class="badge badge-bajo">Stock Bajo</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>#8</strong></td>
+                        <td>
+                            <strong>Azúcar Estándar 1kg</strong><br>
+                            <small style="color: #666;">Azúcar refinada blanca</small>
+                        </td>
+                        <td><span class="badge badge-abarrote">Abarrote</span></td>
+                        <td><strong>$22.00</strong></td>
+                        <td><strong>30</strong></td>
+                        <td><span class="badge badge-ok">Normal</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

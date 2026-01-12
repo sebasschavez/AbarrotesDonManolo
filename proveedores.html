@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proveedores - Tienda Don Manolo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        nav a:hover, nav a.active {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            color: #333;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .proveedor-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .proveedor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .proveedor-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .productos-list {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚚 Gestión de Proveedores</h1>
+            <nav>
+                <a href="index.html">📊 Inicio</a>
+                <a href="productos.html">📦 Productos</a>
+                <a href="ventas.html">💰 Ventas</a>
+                <a href="proveedores.html" class="active">🚚 Proveedores</a>
+            </nav>
+        </header>
+
+        <div class="card">
+            <h2>➕ Agregar Nuevo Proveedor</h2>
+            <form style="margin-top: 20px;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre de la Empresa *</label>
+                        <input type="text" placeholder="Ej: Distribuidora del Valle" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" placeholder="5512345678" disabled>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Email</label>
+                    <input type="email" placeholder="contacto@empresa.com" disabled>
+                </div>
+
+                <button type="button" style="margin-top: 15px;" disabled>
+                    ➕ Agregar Proveedor
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>🔗 Asignar Producto a Proveedor</h2>
+            <form style="margin-top: 20px;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Proveedor *</label>
+                        <select disabled>
+                            <option>Seleccione un proveedor...</option>
+                            <option>Lacteos del Norte</option>
+                            <option>Distribuidora La Guadalupana</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Producto *</label>
+                        <select disabled>
+                            <option>Seleccione un producto...</option>
+                            <option>Leche Alpura 1L</option>
+                            <option>Pan Bimbo Blanco</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Costo de Compra *</label>
+                        <input type="number" step="0.01" placeholder="0.00" disabled>
+                    </div>
+                </div>
+
+                <button type="button" style="margin-top: 15px;" disabled>
+                    🔗 Asignar Producto
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>📋 Lista de Proveedores</h2>
+            
+            <div class="proveedor-card">
+                <div class="proveedor-header">
+                    <h3 style="color: #667eea;">🏢 Lacteos del Norte</h3>
+                </div>
+
+                <div class="proveedor-info">
+                    <div class="info-item">
+                        <strong>📞 Teléfono:</strong>
+                        <span>5512345678</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>📧 Email:</strong>
+                        <span>ventas@lacteosnorte.com</span>
+                    </div>
+                </div>
+
+                <div class="productos-list">
+                    <strong>📦 Productos que suministra:</strong>
+                    <table style="margin-top: 10px;">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio de Venta</th>
+                                <th>Costo de Compra</th>
+                                <th>Margen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Leche Alpura 1L</td>
+                                <td>$25.50</td>
+                                <td>$18.00</td>
+                                <td>
+                                    <strong style="color: #28a745;">$7.50</strong>
+                                    <small>(41.7%)</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Yogurt Natural 1L</td>
+                                <td>$32.00</td>
+                                <td>$22.00</td>
+                                <td>
+                                    <strong style="color: #28a745;">$10.00</strong>
+                                    <small>(45.5%)</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="proveedor-card">
+                <div class="proveedor-header">
+                    <h3 style="color: #667eea;">🏢 Distribuidora La Guadalupana</h3>
+                </div>
+
+                <div class="proveedor-info">
+                    <div class="info-item">
+                        <strong>📞 Teléfono:</strong>
+                        <span>5587654321</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>📧 Email:</strong>
+                        <span>contacto@laguadalupana.mx</span>
+                    </div>
+                </div>
+
+                <div class="productos-list">
+                    <strong>📦 Productos que suministra:</strong>
+                    <table style="margin-top: 10px;">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio de Venta</th>
+                                <th>Costo de Compra</th>
+                                <th>Margen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Arroz Verde Valle 1kg</td>
+                                <td>$28.50</td>
+                                <td>$20.00</td>
+                                <td>
+                                    <strong style="color: #28a745;">$8.50</strong>
+                                    <small>(42.5%)</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Frijol Negro La Costeña 560g</td>
+                                <td>$18.00</td>
+                                <td>$12.50</td>
+                                <td>
+                                    <strong style="color: #28a745;">$5.50</strong>
+                                    <small>(44.0%)</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Aceite Capullo 1L</td>
+                                <td>$45.00</td>
+                                <td>$32.00</td>
+                                <td>
+                                    <strong style="color: #28a745;">$13.00</strong>
+                                    <small>(40.6%)</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="proveedor-card">
+                <div class="proveedor-header">
+                    <h3 style="color: #667eea;">🏢 Bimbo Distribuidor Autorizado</h3>
+                </div>
+
+                <div class="proveedor-info">
+                    <div class="info-item">
+                        <strong>📞 Teléfono:</strong>
+                        <span>5555123456</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>📧 Email:</strong>
+                        <span>ventas@bimbocdmx.com</span>
+                    </div>
+                </div>
+
+                <div class="productos-list">
+                    <strong>📦 Productos que suministra:</strong>
+                    <table style="margin-top: 10px;">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio de Venta</th>
+                                <th>Costo de Compra</th>
+                                <th>Margen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Pan Bimbo Blanco</td>
+                                <td>$42.00</td>
+                                <td>$30.00</td>
+                                <td>
+                                    <strong style="color: #28a745;">$12.00</strong>
+                                    <small>(40.0%)</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Pan Bimbo Integral</td>
+                                <td>$48.00</td>
+                                <td>$35.00</td>
+                                <td>
+                                    <strong style="color: #28a745;">$13.00</strong>
+                                    <small>(37.1%)</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
